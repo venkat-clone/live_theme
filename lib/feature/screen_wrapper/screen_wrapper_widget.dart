@@ -67,7 +67,9 @@ class ScreenWrapperWidget extends StatelessWidget {
                         const VerticalDivider(indent: 20, endIndent: 20, color: Color(0xFFE5E7EB)),
                         const SizedBox(width: 24),
                         ElevatedButton.icon(
-                          onPressed: () {},
+                          onPressed: () {
+                            context.read<ThemeCubit>().export();
+                          },
                           icon: const Icon(Icons.file_upload_outlined, size: 18),
                           label: const Text("Export JSON"),
                           style: ElevatedButton.styleFrom(
@@ -78,6 +80,21 @@ class ScreenWrapperWidget extends StatelessWidget {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
+
+                        // ElevatedButton.icon(
+                        //   onPressed: () {
+                        //     context.read<ThemeCubit>().import();
+                        //   },
+                        //   icon: const Icon(Icons.file_download_outlined, size: 18),
+                        //   label: const Text("Import JSON"),
+                        //   style: ElevatedButton.styleFrom(
+                        //     backgroundColor: const Color(0xFF6366F1),
+                        //     foregroundColor: Colors.white,
+                        //     elevation: 0,
+                        //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
@@ -91,7 +108,7 @@ class ScreenWrapperWidget extends StatelessWidget {
                           color: Colors.white,
                           child: Column(
                             children: [
-                              const Expanded(child: ThemeEditor()),
+                              Expanded(child: ThemeEditor()),
                               // Sidebar Bottom Buttons
                               Padding(
                                 padding: const EdgeInsets.all(16.0),
@@ -170,7 +187,6 @@ class ScreenWrapperWidget extends StatelessWidget {
                                   Expanded(
                                     child: Center(
                                       child: SingleChildScrollView(
-                                        padding: const EdgeInsets.all(40),
                                         child: AnimatedContainer(
                                           duration: const Duration(milliseconds: 300),
                                           curve: Curves.easeInOut,
@@ -259,57 +275,7 @@ class ScreenWrapperWidget extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              // Floating Inspected Layer
-                              Positioned(
-                                top: 40,
-                                right: 40,
-                                child: Container(
-                                  width: 200,
-                                  padding: const EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(12),
-                                    boxShadow: [
-                                      BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 20, offset: const Offset(0, 10))
-                                    ],
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Row(
-                                        children: [
-                                          Text(
-                                            "INSPECTED LAYER",
-                                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF9CA3AF)),
-                                          ),
-                                          Spacer(),
-                                          Icon(Icons.info_outline, size: 14, color: Color(0xFF6366F1)),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 12),
-                                      const Text("AppBar", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-                                      const Text("class: CustomAppBar", style: TextStyle(fontSize: 11, color: Color(0xFF9CA3AF))),
-                                      const SizedBox(height: 16),
-                                      Row(
-                                        children: [
-                                          const Text("Contrast Ratio", style: TextStyle(fontSize: 11, color: Color(0xFF374151))),
-                                          const Spacer(),
-                                          const Text("9.2:1 AAA", style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF10B981))),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 8),
-                                      LinearProgressIndicator(
-                                        value: 0.9,
-                                        backgroundColor: const Color(0xFFF3F4F6),
-                                        color: const Color(0xFF10B981),
-                                        borderRadius: BorderRadius.circular(4),
-                                        minHeight: 6,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
+
                             ],
                           ),
                         ),
@@ -326,28 +292,6 @@ class ScreenWrapperWidget extends StatelessWidget {
   }
 }
 
-class _DeviceIcon extends StatelessWidget {
-  const _DeviceIcon({required this.icon, this.isActive = false, required this.onTap});
-  final IconData icon;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: isActive ? const Color(0xFF6366F1).withOpacity(0.1) : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Icon(icon, size: 20, color: isActive ? const Color(0xFF6366F1) : const Color(0xFF9CA3AF)),
-      ),
-    );
-  }
-}
 
 class _SizeInput extends StatefulWidget {
   const _SizeInput({required this.label, required this.value, required this.onChanged});

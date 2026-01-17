@@ -1,7 +1,25 @@
+
 import 'package:flutter/material.dart';
+import 'package:app_demo/core/theme_classes/base_classes/DataCalss.dart';
+import 'package:app_demo/core/theme_classes/base_classes/theme_state.dart';
+import 'package:app_demo/core/theme_classes/menus/menu_style_state.dart';
 
-class MenuBarThemeState {
-  const MenuBarThemeState();
+class MenuBarThemeDataState extends ThemeState<MenuBarThemeData> {
+  MenuBarThemeDataState(super.data, super.childStates);
 
-  // TODO: Define MenuBarTheme theme configuration
+  MenuBarThemeDataState.initial() : this(null, initialStates);
+
+  @override
+  MenuBarThemeDataState update(MenuBarThemeData? newData) {
+    return MenuBarThemeDataState(
+      MenuBarThemeData(
+        style: childStates["style"]?.data,
+      ),
+      childStates,
+    );
+  }
+
+  static Map<String, DataClass> get initialStates => {
+        "style": MenuStyleState.initial(),
+      };
 }

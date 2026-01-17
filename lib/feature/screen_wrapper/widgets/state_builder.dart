@@ -86,7 +86,7 @@ class StateBuilder extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: StateBuilder(
                     state: childState,
-                    searchQuery: searchQuery,
+                    // searchQuery: searchQuery,
                     onChanged: (newValue) => onChanged(state.updateChild(key, newValue)),
                   ),
                 ),

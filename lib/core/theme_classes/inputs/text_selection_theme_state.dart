@@ -1,7 +1,29 @@
+
 import 'package:flutter/material.dart';
+import 'package:app_demo/core/theme_classes/base_classes/DataCalss.dart';
+import 'package:app_demo/core/theme_classes/base_classes/theme_state.dart';
+import 'package:app_demo/core/theme_classes/base_classes/color_class.dart';
 
-class TextSelectionThemeState {
-  const TextSelectionThemeState();
+class TextSelectionThemeDataState extends ThemeState<TextSelectionThemeData> {
+  TextSelectionThemeDataState(super.data, super.childStates);
 
-  // TODO: Define TextSelectionTheme theme configuration
+  TextSelectionThemeDataState.initial() : this(null, initialStates);
+
+  @override
+  TextSelectionThemeDataState update(TextSelectionThemeData? newData) {
+    return TextSelectionThemeDataState(
+      TextSelectionThemeData(
+        cursorColor: childStates["cursorColor"]?.data,
+        selectionColor: childStates["selectionColor"]?.data,
+        selectionHandleColor: childStates["selectionHandleColor"]?.data,
+      ),
+      childStates,
+    );
+  }
+
+  static Map<String, DataClass> get initialStates => {
+        "cursorColor": ColorClass(null),
+        "selectionColor": ColorClass(null),
+        "selectionHandleColor": ColorClass(null),
+      };
 }

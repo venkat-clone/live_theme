@@ -1,12 +1,9 @@
-import 'package:app_demo/core/theme_classes/base_classes/double_class.dart';
-import 'package:app_demo/core/theme_classes/base_classes/color_class.dart';
-import 'package:flutter/material.dart';
 import 'package:app_demo/core/theme_classes/base_classes/DataCalss.dart';
-import 'package:app_demo/core/theme_classes/base_classes/enum_class.dart';
+import 'package:app_demo/core/theme_classes/base_classes/color_class.dart';
+import 'package:app_demo/core/theme_classes/base_classes/double_class.dart';
 import 'package:app_demo/core/theme_classes/base_classes/theme_state.dart';
-import 'package:app_demo/core/theme_classes/text_style_state.dart';
+import 'package:app_demo/core/theme_classes/base_classes/shape_border_data_state.dart';
 import 'package:flutter/material.dart';
-
 
 class CardThemeState extends ThemeState<CardTheme> {
   CardThemeState(super.data, super.childStates);
@@ -15,35 +12,25 @@ class CardThemeState extends ThemeState<CardTheme> {
 
   @override
   CardThemeState update(CardTheme? newData) {
-
     return CardThemeState(
-      // Clip? clipBehavior,
-      // Color? color,
-      // Color? surfaceTintColor,
-      // Color? shadowColor,
-      // double? elevation,
-      // EdgeInsetsGeometry? margin,
-      // ShapeBorder? shape,
-      // CardThemeData? data,
-      // Widget? child,
       CardTheme(
-        // this.clipBehavior,
-        // this.color,
-        // this.shadowColor,
-        // this.surfaceTintColor,
-        // this.elevation,
-        // this.margin,
-        // this.shape,
-      data: CardThemeData(
-
-      ),
-
+        color: childStates["color"]?.data,
+        shadowColor: childStates["shadowColor"]?.data,
+        surfaceTintColor: childStates["surfaceTintColor"]?.data,
+        elevation: childStates["elevation"]?.data,
+        margin: childStates["margin"]?.data,
+        shape: childStates["shape"]?.data,
       ),
       childStates,
     );
   }
 
   static Map<String, DataClass> get initialStates => {
-
-  };
+        "color": ColorClass(null),
+        "shadowColor": ColorClass(null),
+        "surfaceTintColor": ColorClass(null),
+        "elevation": DoubleClass(null),
+        "margin": DoubleClass(null),
+        "shape": ShapeBorderDataState.initial(),
+      };
 }
