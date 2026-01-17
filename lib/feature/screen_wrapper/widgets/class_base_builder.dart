@@ -29,6 +29,8 @@ class ClassBaseBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("ClassBase Builder: rebuilding the Class :$name");
+
     if (child is EdgeInsetsGeometryState) {
       return PaddingWidget(
         child: (child as EdgeInsetsGeometryState),

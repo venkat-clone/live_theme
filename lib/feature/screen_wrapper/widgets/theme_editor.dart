@@ -51,22 +51,23 @@ class ThemeEditor extends StatelessWidget {
         ),
         const Divider(height: 1, color: Color(0xFFE5E7EB)),
         Expanded(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: BlocBuilder<ThemeCubit, ThemeCubitState>(
-                builder: (context, state) {
-                  return StateBuilder(
-                    state: state.theme,
-                    searchQuery: state.searchQuery??"",
-                    onChanged: (DataClass? newState) {
-                      if (newState != null) {
-                        cubit.updateTheme(newState as AppThemeState);
-                      }
-                    },
-                  );
-                },
-              ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: BlocBuilder<ThemeCubit, ThemeCubitState>(
+              buildWhen: (previous, current) => previous.theme != current.theme || previous.searchQuery != current.searchQuery,
+              builder: (context, state) {
+                debugPrint("ThemeEditor: rebuilding the ThemeEditor");
+                return StateBuilder(
+                  state: state.theme,
+                  isRoot: true,
+                  searchQuery: state.searchQuery??"",
+                  onChanged: (DataClass? newState) {
+                    if (newState != null) {
+                      cubit.updateTheme(newState as AppThemeState);
+                    }
+                  },
+                );
+              },
             ),
           ),
         ),

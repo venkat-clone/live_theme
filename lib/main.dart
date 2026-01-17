@@ -1,4 +1,3 @@
-import 'package:appainter/app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -7,16 +6,14 @@ import 'feature/screen_wrapper/screen_wrapper_widget.dart';
 
 void main() {
   if (kDebugMode) {
-    debugPaintLayerBordersEnabled = true;
+    // debugPaintLayerBordersEnabled = true;
     // debugPaintSizeEnabled = true;
-    debugRepaintRainbowEnabled  = true;
-    // debugPaintBaselinesEnabled = true;
+    // debugRepaintRainbowEnabled  = true;
+    // debugPaintBaselinResEnabled = true;
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
     };
-    // ──────────────── Very useful ────────────────
 
-    // ─────────────────────────────────────────────
   }
   runApp(const MyApp());
 }

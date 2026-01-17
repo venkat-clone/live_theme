@@ -29,7 +29,6 @@ void main(){
     });
 
     test("description", (){
-      final themeState = ThemeCubitState(TextThemeState.initial());
 
     });
   });

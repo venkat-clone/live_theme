@@ -56,6 +56,7 @@ class _EnumInputState extends State<EnumInput> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("EnumInput: build debugBuild ${_internalValue}");
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       child: Column(
