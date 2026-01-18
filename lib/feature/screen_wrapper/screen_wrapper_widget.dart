@@ -1,4 +1,5 @@
-import 'package:app_demo/feature/screen_wrapper/widgets/theme_editor.dart';
+import 'package:live_theme/core/theme_classes/app_theme_state.dart';
+import 'package:live_theme/feature/screen_wrapper/widgets/theme_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -54,22 +55,30 @@ class ScreenWrapperWidget extends StatelessWidget {
                         ),
                         const SizedBox(width: 12),
                         const Text(
-                          "Theme Designer",
+                          "Live",
                           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF111827)),
                         ),
                         const Text(
-                          " Pro",
+                          " Theme",
                           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF6366F1)),
                         ),
                         const Spacer(),
-                        const Icon(Icons.dark_mode_outlined, color: Color(0xFF6B7280), size: 20),
-                        const SizedBox(width: 24),
-                        const VerticalDivider(indent: 20, endIndent: 20, color: Color(0xFFE5E7EB)),
-                        const SizedBox(width: 24),
+                        // ElevatedButton.icon(
+                        //   onPressed: () => cubit.importJson(),
+                        //   icon: const Icon(Icons.file_download_outlined, size: 18),
+                        //   label: const Text("Import JSON"),
+                        //   style: ElevatedButton.styleFrom(
+                        //     backgroundColor: Colors.white,
+                        //     foregroundColor: const Color(0xFF374151),
+                        //     elevation: 0,
+                        //     side: const BorderSide(color: Color(0xFFE5E7EB)),
+                        //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                        //   ),
+                        // ),
+                        const SizedBox(width: 12),
                         ElevatedButton.icon(
-                          onPressed: () {
-                            context.read<ThemeCubit>().export();
-                          },
+                          onPressed: () => cubit.export(),
                           icon: const Icon(Icons.file_upload_outlined, size: 18),
                           label: const Text("Export JSON"),
                           style: ElevatedButton.styleFrom(
@@ -80,21 +89,6 @@ class ScreenWrapperWidget extends StatelessWidget {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
-
-                        // ElevatedButton.icon(
-                        //   onPressed: () {
-                        //     context.read<ThemeCubit>().import();
-                        //   },
-                        //   icon: const Icon(Icons.file_download_outlined, size: 18),
-                        //   label: const Text("Import JSON"),
-                        //   style: ElevatedButton.styleFrom(
-                        //     backgroundColor: const Color(0xFF6366F1),
-                        //     foregroundColor: Colors.white,
-                        //     elevation: 0,
-                        //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                        //   ),
-                        // ),
                       ],
                     ),
                   ),
@@ -108,7 +102,7 @@ class ScreenWrapperWidget extends StatelessWidget {
                           color: Colors.white,
                           child: Column(
                             children: [
-                              Expanded(child: ThemeEditor()),
+                              const Expanded(child: ThemeEditor()),
                               // Sidebar Bottom Buttons
                               Padding(
                                 padding: const EdgeInsets.all(16.0),
@@ -116,7 +110,9 @@ class ScreenWrapperWidget extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: OutlinedButton(
-                                        onPressed: () {},
+                                        onPressed: () {
+                                          cubit.updateTheme(AppThemeState.initial());
+                                        },
                                         style: OutlinedButton.styleFrom(
                                           padding: const EdgeInsets.symmetric(vertical: 16),
                                           side: const BorderSide(color: Color(0xFFE5E7EB)),
@@ -275,7 +271,6 @@ class ScreenWrapperWidget extends StatelessWidget {
                                   ),
                                 ],
                               ),
-
                             ],
                           ),
                         ),
@@ -292,66 +287,29 @@ class ScreenWrapperWidget extends StatelessWidget {
   }
 }
 
-
-class _SizeInput extends StatefulWidget {
+class _SizeInput extends StatelessWidget {
   const _SizeInput({required this.label, required this.value, required this.onChanged});
   final String label;
-  final double value;
+  final double? value;
   final ValueChanged<double> onChanged;
-
-  @override
-  State<_SizeInput> createState() => _SizeInputState();
-}
-
-class _SizeInputState extends State<_SizeInput> {
-  late TextEditingController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: widget.value.toInt().toString());
-  }
-
-  @override
-  void didUpdateWidget(_SizeInput oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.value != widget.value) {
-      final newText = widget.value.toInt().toString();
-      if (_controller.text != newText) {
-        _controller.text = newText;
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(widget.label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF9CA3AF))),
-        const SizedBox(width: 6),
-        Container(
-          width: 55,
-          height: 28,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF3F4F6),
-            borderRadius: BorderRadius.circular(4),
-          ),
+        Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF9CA3AF))),
+        const SizedBox(width: 8),
+        SizedBox(
+          width: 50,
           child: TextField(
-            controller: _controller,
+            controller: TextEditingController(text: value?.toInt().toString() ?? ""),
             keyboardType: TextInputType.number,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
-            textAlign: TextAlign.center,
-            decoration: const InputDecoration(
-              border: InputBorder.none,
-              isDense: true,
-              contentPadding: EdgeInsets.symmetric(vertical: 6),
-            ),
-            onSubmitted: (val) {
-              final newValue = double.tryParse(val);
-              if (newValue != null) {
-                widget.onChanged(newValue);
-              }
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+            decoration: const InputDecoration(isDense: true, border: InputBorder.none, contentPadding: EdgeInsets.zero),
+            onSubmitted: (v) {
+              final val = double.tryParse(v);
+              if (val != null) onChanged(val);
             },
           ),
         ),

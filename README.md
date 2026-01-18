@@ -14,6 +14,41 @@ The goal of this project is to bridge the gap between design and development by 
   - **Hex Support**: Direct Hex code editing with live validation.
 - **Component Focused**: Specialized wrappers for common Material components like `Switch`, `DoubleInput`, and various button styles to test theme consistency.
 
+## Integration
+
+To integrate the live theme builder into your project, wrap your `MaterialApp` with the `ScreenWrapperWidget`. This allows the tool to inject the dynamic theme into your application.
+
+Example usage as seen in `lib/main.dart`:
+
+```dart
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenWrapperWidget((theme) {
+      return MaterialApp(
+        title: 'Your App Name',
+        theme: theme, // Apply the dynamic theme here
+        home: const MyHomePage(),
+      );
+    });
+  }
+}
+```
+
+## How to Export Theme
+
+Once you have refined your theme using the live preview:
+1. Click the **Export JSON** button in the header.
+2. Download the generated theme configuration.
+3. You can then use this JSON to persist your theme or load it into your production `ThemeData`.
+
+## Pending Issues
+
+- **Import JSON**: Improve the mapping of imported JSON back to the internal `DataClass` tree for full state recovery.
+- **Simplify Multiple Color Pickers**: Optimize the layout and interaction for components with many color properties (e.g., `ColorScheme`) to reduce vertical scrolling.
+
 ## Getting Started
 
 ### Prerequisites

@@ -1,6 +1,6 @@
 {
-    "name": "app_demo",
-    "short_name": "app_demo",
+    "name": "live_theme",
+    "short_name": "live_theme",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

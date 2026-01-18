@@ -1,4 +1,4 @@
-import 'package:app_demo/feature/screen_wrapper/widgets/text_widget.dart';
+import 'package:live_theme/feature/screen_wrapper/widgets/text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

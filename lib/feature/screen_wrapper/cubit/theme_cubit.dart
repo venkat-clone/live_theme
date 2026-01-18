@@ -1,13 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:app_demo/core/theme_classes/app_theme_state.dart';
+import 'package:live_theme/core/theme_classes/app_theme_state.dart';
 import 'package:bloc/bloc.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:json_theme/json_theme.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 part 'theme_state.dart';
@@ -27,72 +26,64 @@ class ThemeCubit extends Cubit<ThemeCubitState> {
     emit(state.copyWith(searchQuery: query));
   }
 
-
   void export() async {
     final jsonMap = ThemeEncoder.encodeThemeData(state.theme.data);
     if (jsonMap == null) {
-      debugPrint(
-        "ThemeCubit: Failed to Export the ThemeJson ${state.theme.data}",
-      );
+      debugPrint("ThemeCubit: Failed to Export the ThemeJson ${state.theme.data}");
       return;
     }
-
     saveJsonToDownloads(jsonMap, "theme");
   }
 
-  void import() async {
-    final pickResult = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: [".json"],
-    );
-
-    if (pickResult != null && pickResult.files.isNotEmpty) {
-      final file = pickResult.files.first;
-      final bytes = file.bytes; // Uint8List – good for large files
-      final path = file.path; // String? – may be null on some platforms
-
-      String contents;
-      if (bytes != null) {
-        contents = utf8.decode(bytes);
-      } else if (path != null) {
-        contents = await File(path).readAsString();
-      } else {
-        // fallback error
-        return;
-      }
-
-      final json = await jsonDecode(contents);
-
-      final theme = ThemeDecoder.decodeThemeData(json);
-      if (theme == null) {
-        debugPrint("ThemeCubit: Imported ThemeJson ");
-        return;
-      }
-      emit(
-        state.copyWith(
-            theme: AppThemeState(theme, AppThemeState.initialStates)),
+  void importJson() async {
+    try {
+      final pickResult = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['json'],
       );
-    }
 
+      if (pickResult != null && pickResult.files.isNotEmpty) {
+        final file = pickResult.files.first;
+        String contents;
+
+        if (kIsWeb) {
+          contents = utf8.decode(file.bytes!);
+        } else {
+          contents = await File(file.path!).readAsString();
+        }
+
+        final dynamic json = jsonDecode(contents);
+        final themeData = ThemeDecoder.decodeThemeData(json);
+
+        if (themeData != null) {
+          // Note: This only updates the ThemeData, it doesn't map back to childStates perfectly
+          // because AppThemeState depends on childStates for its update logic.
+          // For a full implementation, we'd need a way to map JSON back to the DataClass tree.
+          emit(state.copyWith(
+            theme: AppThemeState(themeData, AppThemeState.initialStates),
+          ));
+        }
+      }
+    } catch (e) {
+      debugPrint("Error importing JSON: $e");
+    }
   }
 
-  Future<void> saveJsonToDownloads(
-    Map<String, dynamic> data,
-    String fileName,
-  ) async {
+  Future<void> saveJsonToDownloads(Map<String, dynamic> data, String fileName) async {
     try {
-      // 1. Request storage permission (especially important on Android 13+)
-      if (!await _requestStoragePermission()) {
+      if (!kIsWeb && !await _requestStoragePermission()) {
         debugPrint("Storage permission denied");
         return;
       }
 
-      // 2. Prepare JSON content
-      String jsonString = JsonEncoder.withIndent('  ').convert(data);
+      String jsonString = const JsonEncoder.withIndent('  ').convert(data);
 
-      // 3. Get Downloads directory
+      if (kIsWeb) {
+        // Web download logic would go here if needed
+        return;
+      }
+
       Directory? downloadsDir;
-
       if (Platform.isAndroid) {
         downloadsDir = Directory('/storage/emulated/0/Download');
       } else if (Platform.isIOS) {
@@ -101,43 +92,23 @@ class ThemeCubit extends Cubit<ThemeCubitState> {
         downloadsDir = await getDownloadsDirectory();
       }
 
-      if (downloadsDir == null) {
-        print("Could not find downloads directory");
-        return;
-      }
+      if (downloadsDir == null) return;
 
-      // 4. Create file
       final file = File('${downloadsDir.path}/$fileName.json');
-
-      // 5. Write content
       await file.writeAsString(jsonString);
-
-      print('JSON file saved successfully to: ${file.path}');
+      debugPrint('JSON file saved: ${file.path}');
     } catch (e) {
-      print('Error saving JSON file: $e');
+      debugPrint('Error saving JSON: $e');
     }
   }
 
   Future<bool> _requestStoragePermission() async {
     if (Platform.isIOS || Platform.isMacOS) return true;
-
     var status = await Permission.storage.status;
-    if (status.isDenied) {
-      status = await Permission.storage.request();
-    }
-
-    // Android 13+ (API 33+) needs more granular permissions
-    if (await Permission.manageExternalStorage.isDenied) {
+    if (status.isDenied) status = await Permission.storage.request();
+    if (Platform.isAndroid && await Permission.manageExternalStorage.isDenied) {
       await Permission.manageExternalStorage.request();
     }
-
     return status.isGranted;
-  }
-
-  void importJson() {
-    // final file =
-    FilePicker.platform.pickFiles(
-      // type: FileType.
-    );
   }
 }

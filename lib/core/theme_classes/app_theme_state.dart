@@ -1,58 +1,58 @@
-import 'package:app_demo/core/theme_classes/app_bar_theme.dart';
-import 'package:app_demo/core/theme_classes/bottom_appbar_theme_state.dart';
-import 'package:app_demo/core/theme_classes/bottom_navigation_bar_theme_state.dart';
-import 'package:app_demo/core/theme_classes/button_theme_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/floating_action_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/color_scheme_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/elevated_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/filled_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/outlined_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/text_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/toggle_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/icon_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/segmented_button_theme_data_state.dart';
-import 'package:app_demo/core/theme_classes/base_classes/DataCalss.dart';
-import 'package:app_demo/core/theme_classes/base_classes/color_class.dart';
-import 'package:app_demo/core/theme_classes/text_theme_state.dart';
-import 'package:app_demo/core/theme_classes/base_classes/theme_state.dart';
-import 'package:app_demo/core/theme_classes/base_classes/enum_class.dart';
+import 'package:live_theme/core/theme_classes/app_bar_theme.dart';
+import 'package:live_theme/core/theme_classes/bottom_appbar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/bottom_navigation_bar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/button_theme_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/floating_action_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/color_scheme_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/elevated_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/filled_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/outlined_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/text_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/toggle_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/icon_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/segmented_button_theme_data_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/DataCalss.dart';
+import 'package:live_theme/core/theme_classes/base_classes/color_class.dart';
+import 'package:live_theme/core/theme_classes/text_theme_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/theme_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/enum_class.dart';
 import 'package:flutter/material.dart';
 
 // Pickers
-import 'package:app_demo/core/theme_classes/pickers/date_picker_theme_state.dart';
-import 'package:app_demo/core/theme_classes/pickers/time_picker_theme_state.dart';
-import 'package:app_demo/core/theme_classes/pickers/search_bar_theme_state.dart';
-import 'package:app_demo/core/theme_classes/pickers/search_view_theme_state.dart';
+import 'package:live_theme/core/theme_classes/pickers/date_picker_theme_state.dart';
+import 'package:live_theme/core/theme_classes/pickers/time_picker_theme_state.dart';
+import 'package:live_theme/core/theme_classes/pickers/search_bar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/pickers/search_view_theme_state.dart';
 
 // Menus
-import 'package:app_demo/core/theme_classes/menus/menu_bar_theme_state.dart';
-import 'package:app_demo/core/theme_classes/menus/menu_theme_state.dart';
-import 'package:app_demo/core/theme_classes/menus/dropdown_menu_theme_state.dart';
-import 'package:app_demo/core/theme_classes/menus/popup_menu_theme_state.dart';
+import 'package:live_theme/core/theme_classes/menus/menu_bar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/menus/menu_theme_state.dart';
+import 'package:live_theme/core/theme_classes/menus/dropdown_menu_theme_state.dart';
+import 'package:live_theme/core/theme_classes/menus/popup_menu_theme_state.dart';
 
 // Navigation
-import 'package:app_demo/core/theme_classes/navigation/navigation_bar_theme_state.dart';
-import 'package:app_demo/core/theme_classes/navigation/navigation_drawer_theme_state.dart';
-import 'package:app_demo/core/theme_classes/navigation/navigation_rail_theme_state.dart';
-import 'package:app_demo/core/theme_classes/navigation/tab_bar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/navigation/navigation_bar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/navigation/navigation_drawer_theme_state.dart';
+import 'package:live_theme/core/theme_classes/navigation/navigation_rail_theme_state.dart';
+import 'package:live_theme/core/theme_classes/navigation/tab_bar_theme_state.dart';
 
 // Surfaces
-import 'package:app_demo/core/theme_classes/surfaces/dialog_theme_state.dart';
-import 'package:app_demo/core/theme_classes/surfaces/divider_theme_state.dart';
-import 'package:app_demo/core/theme_classes/surfaces/drawer_theme_state.dart';
-import 'package:app_demo/core/theme_classes/surfaces/expansion_tile_theme_state.dart';
-import 'package:app_demo/core/theme_classes/lists_tables/list_tile_theme_state.dart';
+import 'package:live_theme/core/theme_classes/surfaces/dialog_theme_state.dart';
+import 'package:live_theme/core/theme_classes/surfaces/divider_theme_state.dart';
+import 'package:live_theme/core/theme_classes/surfaces/drawer_theme_state.dart';
+import 'package:live_theme/core/theme_classes/surfaces/expansion_tile_theme_state.dart';
+import 'package:live_theme/core/theme_classes/lists_tables/list_tile_theme_state.dart';
 
 // Inputs
-import 'package:app_demo/core/theme_classes/inputs/radio_theme_state.dart';
-import 'package:app_demo/core/theme_classes/inputs/switch_theme_state.dart';
-import 'package:app_demo/core/theme_classes/inputs/slider_theme_state.dart';
-import 'package:app_demo/core/theme_classes/inputs/text_selection_theme_state.dart';
+import 'package:live_theme/core/theme_classes/inputs/radio_theme_state.dart';
+import 'package:live_theme/core/theme_classes/inputs/switch_theme_state.dart';
+import 'package:live_theme/core/theme_classes/inputs/slider_theme_state.dart';
+import 'package:live_theme/core/theme_classes/inputs/text_selection_theme_state.dart';
 
 // Feedback
-import 'package:app_demo/core/theme_classes/feedback/snack_bar_theme_state.dart';
-import 'package:app_demo/core/theme_classes/feedback/tooltip_theme_state.dart';
-import 'package:app_demo/core/theme_classes/feedback/progress_indicator_theme_state.dart';
+import 'package:live_theme/core/theme_classes/feedback/snack_bar_theme_state.dart';
+import 'package:live_theme/core/theme_classes/feedback/tooltip_theme_state.dart';
+import 'package:live_theme/core/theme_classes/feedback/progress_indicator_theme_state.dart';
 
 
 class AppThemeState extends ThemeState<ThemeData> {

@@ -1,7 +1,7 @@
-import 'package:app_demo/core/theme_classes/base_classes/boolean_class.dart';
-import 'package:app_demo/core/theme_classes/base_classes/edge_insets_geometry_state.dart';
-import 'package:app_demo/core/theme_classes/base_classes/shape_border_data_state.dart';
-import 'package:app_demo/core/theme_classes/base_classes/theme_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/boolean_class.dart';
+import 'package:live_theme/core/theme_classes/base_classes/edge_insets_geometry_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/shape_border_data_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/theme_state.dart';
 import 'package:flutter/material.dart';
 
 import '../base_classes/DataCalss.dart';

@@ -1,7 +1,7 @@
 
 
-import 'package:app_demo/core/theme_classes/base_classes/theme_state.dart';
-import 'package:app_demo/core/theme_classes/buttons/button_style_state.dart';
+import 'package:live_theme/core/theme_classes/base_classes/theme_state.dart';
+import 'package:live_theme/core/theme_classes/buttons/button_style_state.dart';
 import 'package:flutter/material.dart';
 
 import '../base_classes/DataCalss.dart';
